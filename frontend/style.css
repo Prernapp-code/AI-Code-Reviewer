@@ -1,0 +1,447 @@
+
+/* ==============================
+   GLOBAL STYLES
+================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+    color: #1e293b;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+
+/* ==============================
+   HEADER
+================================= */
+
+.header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 38px;
+}
+
+.header h1 {
+    font-size: 36px;
+    font-weight: 750;
+    color: #1e3a8a;
+}
+
+.header > p {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 16px;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    padding: 7px 15px;
+    border-radius: 30px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #16a34a;
+    border-radius: 50%;
+}
+
+
+/* ==============================
+   CARDS
+================================= */
+
+.card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
+    margin-bottom: 25px;
+    border: 1px solid #e2e8f0;
+}
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+.section-heading h2,
+.result-header h2 {
+    font-size: 23px;
+    color: #1e293b;
+}
+
+.section-heading p,
+.result-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+
+/* ==============================
+   FORM ELEMENTS
+================================= */
+
+label {
+    display: block;
+    font-weight: 650;
+    margin-bottom: 9px;
+    color: #334155;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    margin-bottom: 23px;
+    font-size: 15px;
+    background: #ffffff;
+    color: #1e293b;
+}
+
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+textarea {
+    width: 100%;
+    min-height: 320px;
+    padding: 18px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    resize: vertical;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+
+/* ==============================
+   BUTTONS
+================================= */
+
+.button-row {
+    display: flex;
+    gap: 14px;
+    margin-top: 15px;
+}
+
+button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#reviewButton {
+    flex: 1;
+    background: #2563eb;
+    color: #ffffff;
+}
+
+#reviewButton:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+#clearButton {
+    flex: 1;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+#clearButton:hover {
+    background: #cbd5e1;
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+
+/* ==============================
+   LOADING AND ERROR
+================================= */
+
+#loading {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+    color: #2563eb;
+    font-weight: 650;
+}
+
+#error {
+    display: none;
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 15px;
+    border-radius: 9px;
+    margin-top: 18px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   REVIEW RESULTS
+================================= */
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+#copyButton {
+    flex: none;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 13px;
+    padding: 10px 15px;
+}
+
+#copyButton:hover {
+    background: #1e293b;
+}
+
+.welcome {
+    text-align: center;
+    color: #64748b;
+    padding: 45px 20px;
+}
+
+.welcome-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.welcome h3 {
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.review-section {
+    background: #f8fafc;
+    padding: 22px;
+    margin: 16px 0;
+    border-radius: 10px;
+    border-left: 5px solid #2563eb;
+    overflow-wrap: anywhere;
+}
+
+.review-section h3 {
+    color: #1e3a8a;
+    margin: 12px 0;
+}
+
+.review-section p {
+    line-height: 1.8;
+}
+
+.review-section pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 18px;
+    border-radius: 9px;
+    overflow-x: auto;
+    margin: 14px 0;
+    line-height: 1.6;
+}
+
+.review-section code {
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.review-section li {
+    margin-left: 22px;
+    margin-bottom: 7px;
+}
+
+
+/* ==============================
+   FOOTER
+================================= */
+
+.footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 30px 0;
+}
+
+.footer p + p {
+    margin-top: 5px;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 95%;
+        margin: 22px auto;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .logo-icon {
+        font-size: 30px;
+    }
+
+    .card {
+        padding: 19px;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+
+    .result-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #copyButton {
+        width: 100%;
+    }
+
+    textarea {
+        min-height: 260px;
+    }
+}
+
+/* AI Code Quality Score Card */
+
+.score-card {
+    background: #f4f7ff;
+    border: 1px solid #dce5ff;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 24px;
+}
+
+.score-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.score-card-top h3 {
+    margin: 0 0 5px;
+    color: #1e293b;
+    font-size: 19px;
+}
+
+.score-card-top p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.score-number {
+    font-size: 34px;
+    font-weight: 700;
+    color: #2563eb;
+    white-space: nowrap;
+}
+
+.score-number span {
+    font-size: 15px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.score-track {
+    width: 100%;
+    height: 12px;
+    background: #dbe4f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.score-fill {
+    height: 100%;
+    background: #2563eb;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.review-section h3 {
+    margin-top: 24px;
+    margin-bottom: 12px;
+    color: #1e40af;
+}
+
+.review-section pre {
+    background: #172033;
+    color: #f8fafc;
+    padding: 18px;
+    border-radius: 10px;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.review-section pre code {
+    color: inherit;
+    background: transparent;
+}

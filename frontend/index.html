@@ -1,697 +1,154 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description"
+        content="AI-powered code reviewer that analyzes code for bugs, security issues, performance, and code quality using Google Gemini.">
+
     <title>AI Code Reviewer</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+    <link rel="stylesheet" href="style.css">
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #eef2ff, #f8fafc);
-            color: #1e293b;
-            min-height: 100vh;
-        }
-
-        .container {
-            width: 92%;
-            max-width: 1100px;
-            margin: 35px auto;
-        }
-
-        /* HEADER */
-
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .header h1 {
-            margin: 0;
-            font-size: 38px;
-            color: #1e3a8a;
-        }
-
-        .header p {
-            margin-top: 10px;
-            color: #64748b;
-            font-size: 16px;
-        }
-
-        .status {
-            display: inline-block;
-            margin-top: 12px;
-            padding: 8px 15px;
-            border-radius: 20px;
-            background: #dcfce7;
-            color: #15803d;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        /* CARD */
-
-        .card {
-            background: white;
-            padding: 28px;
-            border-radius: 16px;
-            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
-            margin-bottom: 25px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 9px;
-            color: #334155;
-        }
-
-        select {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            margin-bottom: 22px;
-            font-size: 15px;
-            background: white;
-        }
-
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-        }
-
-        textarea {
-            width: 100%;
-            height: 320px;
-            padding: 18px;
-            font-family: Consolas, "Courier New", monospace;
-            font-size: 14px;
-            line-height: 1.6;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            resize: vertical;
-            background: #0f172a;
-            color: #e2e8f0;
-        }
-
-        /* BUTTONS */
-
-        .button-row {
-            display: flex;
-            gap: 12px;
-        }
-
-        button {
-            flex: 1;
-            margin-top: 18px;
-            padding: 14px;
-            border: none;
-            border-radius: 9px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        #reviewButton {
-            background: #2563eb;
-            color: white;
-        }
-
-        #reviewButton:hover {
-            background: #1d4ed8;
-            transform: translateY(-1px);
-        }
-
-        #clearButton {
-            background: #e2e8f0;
-            color: #334155;
-        }
-
-        #clearButton:hover {
-            background: #cbd5e1;
-        }
-
-        button:disabled {
-            background: #94a3b8 !important;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        /* LOADING */
-
-        #loading {
-            display: none;
-            text-align: center;
-            margin-top: 18px;
-            color: #2563eb;
-            font-weight: bold;
-        }
-
-        /* ERROR */
-
-        #error {
-            display: none;
-            background: #fee2e2;
-            color: #991b1b;
-            padding: 15px;
-            border-radius: 9px;
-            margin-top: 15px;
-            white-space: pre-wrap;
-        }
-
-        /* RESULT */
-
-        .result-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-        }
-
-        .result-header h2 {
-            margin: 0;
-        }
-
-        #copyButton {
-            flex: none;
-            width: auto;
-            margin: 0;
-            padding: 9px 15px;
-            background: #0f172a;
-            color: white;
-            font-size: 13px;
-        }
-
-        #copyButton:hover {
-            background: #1e293b;
-        }
-
-        .welcome {
-            text-align: center;
-            color: #94a3b8;
-            padding: 45px 20px;
-        }
-
-        .review-section {
-            background: #f8fafc;
-            padding: 20px;
-            margin: 15px 0;
-            border-radius: 10px;
-            border-left: 5px solid #2563eb;
-        }
-
-        .review-section h3 {
-            margin-top: 0;
-            color: #1e3a8a;
-        }
-
-        .review-section p {
-            line-height: 1.7;
-        }
-
-        pre {
-            background: #0f172a;
-            color: #e2e8f0;
-            padding: 18px;
-            border-radius: 9px;
-            overflow-x: auto;
-            line-height: 1.6;
-        }
-
-        code {
-            font-family: Consolas, "Courier New", monospace;
-        }
-
-        /* FOOTER */
-
-        .footer {
-            text-align: center;
-            color: #94a3b8;
-            font-size: 13px;
-            margin: 25px 0;
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 600px) {
-
-            .container {
-                width: 95%;
-                margin: 20px auto;
-            }
-
-            .header h1 {
-                font-size: 30px;
-            }
-
-            .card {
-                padding: 18px;
-            }
-
-            .button-row {
-                flex-direction: column;
-            }
-
-            button {
-                width: 100%;
-            }
-        }
-    </style>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-<div class="container">
+    <main class="container">
 
-    <!-- HEADER -->
+        <!-- HEADER -->
+        <header class="header">
 
-    <div class="header">
-
-        <h1>🤖 AI Code Reviewer</h1>
-
-        <p>
-            Analyze your code with AI-powered feedback
-        </p>
-
-        <div class="status">
-            ● Backend Connected
-        </div>
-
-    </div>
-
-
-    <!-- CODE INPUT -->
-
-    <div class="card">
-
-        <label for="language">
-            Programming Language
-        </label>
-
-        <select id="language">
-
-            <option value="python">
-                Python
-            </option>
-
-            <option value="javascript">
-                JavaScript
-            </option>
-
-            <option value="java">
-                Java
-            </option>
-
-            <option value="cpp">
-                C++
-            </option>
-
-            <option value="c">
-                C
-            </option>
-
-        </select>
-
-
-        <label for="code">
-            Enter Your Code
-        </label>
-
-        <textarea
-            id="code"
-            placeholder="Write or paste your code here..."
-        ></textarea>
-
-
-        <div class="button-row">
-
-            <button
-                id="reviewButton"
-                onclick="reviewCode()"
-            >
-                🔍 Review Code
-            </button>
-
-            <button
-                id="clearButton"
-                onclick="clearCode()"
-            >
-                🗑 Clear
-            </button>
-
-        </div>
-
-
-        <div id="loading">
-            ⏳ Gemini is analyzing your code...
-        </div>
-
-
-        <div id="error"></div>
-
-    </div>
-
-
-    <!-- REVIEW RESULT -->
-
-    <div class="card">
-
-        <div class="result-header">
-
-            <h2>
-                📋 Review Result
-            </h2>
-
-            <button
-                id="copyButton"
-                onclick="copyReview()"
-            >
-                📋 Copy Review
-            </button>
-
-        </div>
-
-
-        <div id="result">
-
-            <div class="welcome">
-
-                <div style="font-size: 40px;">
-                    💻
-                </div>
-
-                <p>
-                    Enter your code above and click
-                    <strong>Review Code</strong>.
-                </p>
-
-                <p>
-                    Your AI-powered code analysis will appear here.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <div class="footer">
-        AI Code Reviewer • Powered by Gemini
-    </div>
-
-</div>
-
-
-<script>
-
-async function reviewCode() {
-
-    const code =
-        document.getElementById("code").value.trim();
-
-    const language =
-        document.getElementById("language").value;
-
-    const result =
-        document.getElementById("result");
-
-    const loading =
-        document.getElementById("loading");
-
-    const error =
-        document.getElementById("error");
-
-    const button =
-        document.getElementById("reviewButton");
-
-
-    if (code === "") {
-
-        error.style.display = "block";
-
-        error.innerText =
-            "Please enter some code first.";
-
-        return;
-    }
-
-
-    error.style.display = "none";
-
-    result.innerHTML = "";
-
-    loading.style.display = "block";
-
-    button.disabled = true;
-
-    button.innerText =
-        "⏳ Reviewing...";
-
-
-    try {
-
-        const response = await fetch(
-            "http://127.0.0.1:8000/review",
-            {
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-                    code: code,
-                    language: language
-                })
-            }
-        );
-
-
-        const data =
-            await response.json();
-
-
-        if (!response.ok) {
-
-            throw new Error(
-                data.detail ||
-                data.message ||
-                "Backend error: " +
-                response.status
-            );
-        }
-
-
-        if (!data.review) {
-
-            throw new Error(
-                "No review was returned by the backend."
-            );
-        }
-
-
-        result.innerHTML =
-            formatReview(data.review);
-
-
-    } catch (err) {
-
-        console.error(err);
-
-        error.style.display = "block";
-
-        error.innerText =
-            "❌ " + err.message;
-
-    } finally {
-
-        loading.style.display = "none";
-
-        button.disabled = false;
-
-        button.innerText =
-            "🔍 Review Code";
-    }
-}
-
-
-/* CLEAR CODE */
-
-function clearCode() {
-
-    document.getElementById("code").value = "";
-
-    document.getElementById("result").innerHTML = `
-        <div class="welcome">
-
-            <div style="font-size: 40px;">
-                💻
+            <div class="logo">
+                <span class="logo-icon">🤖</span>
+                <h1>AI Code Reviewer</h1>
             </div>
 
             <p>
-                Enter your code above and click
-                <strong>Review Code</strong>.
+                Analyze your code with intelligent AI-powered feedback.
             </p>
 
-        </div>
-    `;
+            <div class="status">
+                <span class="status-dot"></span>
+                Gemini AI Code Analysis
+            </div>
 
-    document.getElementById("error").style.display =
-        "none";
-}
-
-
-/* COPY REVIEW */
-
-async function copyReview() {
-
-    const review =
-        document.getElementById("result").innerText;
-
-    if (!review.trim()) {
-
-        alert("There is no review to copy.");
-
-        return;
-    }
-
-    try {
-
-        await navigator.clipboard.writeText(review);
-
-        alert("Review copied successfully! ✅");
-
-    } catch (error) {
-
-        alert("Unable to copy the review.");
-    }
-}
+        </header>
 
 
-/* FORMAT REVIEW */
+        <!-- CODE INPUT CARD -->
+        <section class="card input-card">
 
-function formatReview(review) {
-
-    let html = escapeHTML(review);
-
-
-    /* Code blocks */
-
-    html = html.replace(
-        /```(?:python|javascript|java|cpp|c)?\s*([\s\S]*?)```/gi,
-        '<pre><code>$1</code></pre>'
-    );
+            <div class="section-heading">
+                <div>
+                    <h2>Submit Your Code</h2>
+                    <p>Choose a programming language and enter your code.</p>
+                </div>
+            </div>
 
 
-    /* Sections */
+            <label for="language">Programming Language</label>
 
-    html = html.replace(
-        /### 1\.\s*Bugs/g,
-        '<div class="review-section"><h3>🐛 Bugs</h3>'
-    );
-
-    html = html.replace(
-        /### 2\.\s*Code Quality/g,
-        '</div><div class="review-section"><h3>📋 Code Quality</h3>'
-    );
-
-    html = html.replace(
-        /### 3\.\s*Security/g,
-        '</div><div class="review-section"><h3>🔐 Security</h3>'
-    );
-
-    html = html.replace(
-        /### 4\.\s*Performance/g,
-        '</div><div class="review-section"><h3>⚡ Performance</h3>'
-    );
-
-    html = html.replace(
-        /### 5\.\s*Suggestions/g,
-        '</div><div class="review-section"><h3>💡 Suggestions</h3>'
-    );
-
-    html = html.replace(
-        /### 6\.\s*Improved Code/g,
-        '</div><div class="review-section"><h3>✨ Improved Code</h3>'
-    );
+            <select id="language">
+                <option value="python">Python</option>
+                <option value="javascript">JavaScript</option>
+                <option value="java">Java</option>
+                <option value="cpp">C++</option>
+                <option value="c">C</option>
+            </select>
 
 
-    /* Bold */
+            <label for="code">Your Source Code</label>
 
-    html = html.replace(
-        /\*\*(.*?)\*\*/g,
-        '<strong>$1</strong>'
-    );
-
-
-    /* Inline code */
-
-    html = html.replace(
-        /`([^`]+)`/g,
-        '<code>$1</code>'
-    );
+            <textarea
+                id="code"
+                placeholder="// Paste or write your code here..."
+                spellcheck="false"
+                aria-label="Source code input"
+            ></textarea>
 
 
-    /* Bullets */
+            <div class="button-row">
 
-    html = html.replace(
-        /^\*\s+(.*)$/gm,
-        '<li>$1</li>'
-    );
+                <button id="reviewButton" type="button">
+                    🔍 Review Code
+                </button>
 
+                <button id="clearButton" type="button">
+                    🗑 Clear Code
+                </button>
 
-    /* Numbered lists */
-
-    html = html.replace(
-        /^\d+\.\s+(.*)$/gm,
-        '<li>$1</li>'
-    );
+            </div>
 
 
-    /* Horizontal lines */
+            <div id="loading" role="status" aria-live="polite">
+                ⏳ Gemini is analyzing your code...
+            </div>
 
-    html = html.replace(
-        /^---$/gm,
-        ''
-    );
+            <div id="error" role="alert" aria-live="assertive"></div>
 
-
-    /* Line breaks */
-
-    html = html.replace(
-        /\n/g,
-        '<br>'
-    );
+        </section>
 
 
-    return html + '</div>';
-}
+        <!-- REVIEW RESULT CARD -->
+        <section class="card result-card">
+
+            <div class="result-header">
+
+                <div>
+                    <h2>📋 Review Results</h2>
+                    <p>AI-generated feedback and improvement suggestions.</p>
+                </div>
+
+                <button id="copyButton" type="button">
+                    📋 Copy Review
+                </button>
+
+            </div>
 
 
-/* ESCAPE HTML */
+            <div id="result" aria-live="polite">
 
-function escapeHTML(text) {
+                <div class="welcome">
 
-    return text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-}
+                    <div class="welcome-icon">💻</div>
 
-</script>
+                    <h3>Your Review Starts Here</h3>
+
+                    <p>
+                        Submit your code to receive AI-powered analysis.
+                    </p>
+
+                    <p>
+                        Get feedback on bugs, code quality, security,
+                        performance, and improvements.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>
+                AI Code Reviewer | Powered by Google Gemini
+            </p>
+
+            <p>
+                Built with Python, FastAPI, HTML, CSS and JavaScript
+            </p>
+
+        </footer>
+
+    </main>
 
 </body>
 </html>
