@@ -63,7 +63,17 @@
 
 
             <label for="code">Your Source Code</label>
-
+<div class="upload-section">
+    <label for="fileUpload" class="upload-label">
+        📁 Upload Code File
+    </label>
+    <input
+        type="file"
+        id="fileUpload"
+        accept=".py,.js,.java,.cpp,.c"
+    >
+    <span id="fileName">No file selected</span>
+</div>
             <textarea
                 id="code"
                 placeholder="// Paste or write your code here..."
@@ -152,3 +162,31 @@
 
 </body>
 </html>
+
+<!-- REVIEW HISTORY SECTION -->
+<section class="card history-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Review History</h2>
+            <p>Access your previously analyzed code and reviews.</p>
+        </div>
+
+        <button id="clearHistoryButton" type="button">
+            Clear History
+        </button>
+    </div>
+
+    <div id="historyList">
+
+        <div class="welcome">
+            <h3>No reviews yet</h3>
+            <p>Your previous code reviews will appear here.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
